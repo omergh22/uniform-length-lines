@@ -1,0 +1,138 @@
+Assigment 2 Responses
+Operating Systems
+Semester 1 5784
+
+Student 1:Omer Ghanem - 322385576
+Student 2:Ann Ghanem 314627951
+
+----------------------------------------------------------------
+
+(calls) 1. (2 points) read
+(3, "ncentration, determination, and "..., 4096) = 4096
+--read  : the name of the system call being invoked
+--3  : the file descriptor
+--"ncentration, determination, and "  :this is the buffer into which data will be read
+--4096  : the number of bytes to read (13 bytes)
+--= gives the return value of the system call
+--13 the actual number of bytes read 
+so this system call reads 4096 bytes from file descriptor 3 into buffer "ncentration, determination, and " and it successfully reads 4096 bytes.
+
+
+(calls) 2. (2 points) write
+(1, "./tests/leaves-of-grass.txt:    "..., 65) = 65
+--write  :the name of the system call beig invoked
+--1  : the files descriptor
+--"./tests/leaves-of-grass.txt:    "  : this is the buffer containing data to be written
+--65  : the number of bytes to write
+--=  : gives the return value of the system call
+--65  : the actual number of bytes written
+so this system call writes 1 byte from the buffer "./tests/leaves-of-grass.txt:    " to the standard output (stdout) and successfully writes 1 byte
+
+
+(calls) 3. (2 points)
+1-- without -f we will not see the system calls made by child processes created using fork. If my program spawns multiple processes, especially in the case of parallelizing tasks, the calls in those child processes won't be traced.
+2-- the -f flag provides a more comprehensive view of the execution flow by including calls made by child processes so without it the output is limited to the main process.
+so the -f flag is useful when wanting to trace system calls in both main and child processes or if only interested in the main process.
+
+
+(calls) 4. (2 points) malloc
+there is a total of 12 lines with "malloc" in it:
+it indicates dynamic memory allocation,the function allocates 
+a block of memory of the specified size during the program's execution.
+the allocated memory can be used to store data structures, arrays or other dynamically managed data.
+
+
+(calls) 5. (2 points) fgets
+there are a total of 92 lines with fgets function in them:
+it's used to read lines from the input file,
+the fgets calls are reading lines from files or standard input.
+the arguments passed to fgets indicate the buffer where the line is stored,
+the maximum number of characters to read, and the file stream.
+
+
+
+(calls) 6. (2 points)calls:
+  word_length - 3207 calls
+  line_uniform_length - 44 calls
+  strtok_r - 717 calls
+  strtok - 717 calls
+  fgets - 76 calls
+
+  --word_length: calculates the length of a word by counting the number of alphabetic characters in the word.
+  --line_uniform_length: checks if all words in a line have the same length.
+  --strtok_r: it's used to tokenize a string, breaking it into a series of tokens.
+  --strtok: similar to strtok_r, strtok is used to tokenize a string by breaking it into a series of tokens. 
+  --fgets: it reads a line from a file stream,so in my program it's used to read lines from the input file.
+
+
+
+
+(calls) 7.:
+
+  (i) execve:
+  execve() executes the program referred to by pathname.  This causes the
+       program that is currently being run by the calling process  to  be  re‐
+       placed  with  a  new  program,  with newly initialized stack, heap, and
+       (initialized and uninitialized) data segments.
+
+ (ii) brk
+  brk()  change the location of the program break, which de‐
+       fines the end of the process's data segment (i.e., the program break is
+       the  first  location  after the end of the uninitialized data segment).
+       Increasing the program break has the effect of allocating memory to the
+       process; decreasing the break deallocates memory.
+
+       brk() also sets the end of the data segment to the value specified by addr,
+       when that value is reasonable, the system has enough  memory,  and  the
+       process does not exceed its maximum data size (see setrlimit(2))
+
+(iii) openat
+  The  openat()  system  call operates in exactly the same way as open(),
+       except for the differences described here.
+
+       If the pathname given in pathname is relative, then it  is  interpreted
+       relative  to  the  directory  referred  to by the file descriptor dirfd
+       (rather than relative to the current working directory of  the  calling
+       process, as is done by open() for a relative pathname).
+
+
+ (iv) mmap
+  mmap()  creates a new mapping in the virtual address space of the call‐
+       ing process.  The starting address for the new mapping is specified  in
+       addr.   The  length argument specifies the length of the mapping (which
+       must be greater than 0)
+
+  (v) prlimit64
+  The Linux-specific prlimit() system call combines and extends the func‐
+       tionality of setrlimit() and getrlimit().  It can be used to  both  set
+       and get the resource limits of an arbitrary process.
+
+       The resource argument has the same meaning as for setrlimit() and getr‐
+       limit().
+
+       If the new_limit argument is a not NULL, then the rlimit  structure  to
+       which  it points is used to set new values for the soft and hard limits
+       for resource.  If the old_limit argument is a not NULL, then a success‐
+       ful  call to prlimit() places the previous soft and hard limits for re‐
+       source in the rlimit structure pointed to by old_limit.
+
+ (vi) clone
+  When the child process is created with the clone() wrapper function, it
+       commences  execution by calling the function pointed to by the argument
+       fn.  (This differs from fork(2), where execution continues in the child
+       from the point of the fork(2) call.)  The arg argument is passed as the
+       argument of the function fn.
+
+       When the fn(arg) function returns, the child process  terminates.   The
+       integer  returned  by fn is the exit status for the child process.  The
+       child process may also terminate explicitly by calling exit(2) or after
+       receiving a fatal signal.
+
+(vii) exit_group
+This  system  call  is equivalent to _exit(2) except that it terminates
+       not only the calling thread, but all threads in the  calling  process's
+       thread group.
+
+The parameter is an integer that represents the exit status of the entire process. 
+This exit status is returned to the operating system and can be 
+collected by the parent process or other monitoring mechanisms.
